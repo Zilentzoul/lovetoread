@@ -1,188 +1,315 @@
- <!Doctype html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" type="text/css" href="index.css">
-        <title>
-            Amazing Book/ Love To Read
-        </title>
-    </head>
-    <body>
+<!doctype html>
+<html lang="en-GH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoveToRead: free classic books for young readers</title>
+<meta name="description" content="Free classic books for young readers: Anansi stories from the Gold Coast, Aesop's fables, poems and adventures. Read online or download, tick off what you have read, and suggest a book.">
+<link rel="canonical" href="https://lovetoread.netlify.app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lovetoread.netlify.app/"><meta property="og:title" content="LoveToRead: free classic books for young readers">
+<meta property="og:description" content="15 free books to read online or download, from Anansi stories to Treasure Island."><meta property="og:image" content="https://lovetoread.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14321f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=2.0.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LoveToRead","url":"https://lovetoread.netlify.app/","description":"Free classic books for young readers in Ghana and everywhere: stories, Anansi folk tales, fables, poems and adventures to read online or download.","creator":{"@type":"Person","name":"Felix Freeman Asante","url":"https://ffasante.netlify.app"}}</script>
+</head>
+<body>
+<a class="skip" href="#books">Skip to the books</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/" aria-label="LoveToRead home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M6 10c3-1.6 6.5-1.6 10 .6 3.5-2.2 7-2.2 10-.6v13c-3-1.6-6.5-1.6-10 .6-3.5-2.2-7-2.2-10-.6z"/><path d="M16 10.6v13"/></svg><span>LoveToRead</span></a>
+    <nav aria-label="Sections"><a href="#books">Books</a><a href="#how">How to read</a><a href="#suggest">Suggest a book</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1>Free books for readers who are just getting started, and readers who never stop.</h1>
+      <p class="lead">15 classic books you can read on a phone, a tablet or a lab computer, all free from Project Gutenberg. Tick each one you finish and watch your shelf fill up.</p>
+      <p class="shelf" id="progress" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span>You have read <b id="read-n">0</b> of 15 books.</span></p>
+    </div>
+    <aside class="pick" aria-labelledby="pick-h">
+      <div class="cover m-kente" style="--c:#b5451b" aria-hidden="true"><span class="ct">West African Folk-Tales</span><span class="ca">W. H. Barker and Cecilia Sinclair</span></div>
+      <div>
+        <p class="pick-k" id="pick-h">Start here</p>
+        <h2>West African Folk-Tales</h2>
+        <p>Thirty-six stories gathered on the Gold Coast a hundred years ago, with Anansi the spider at his cleverest and naughtiest. Read one aloud and see who knows a different version.</p>
+        <a class="btn" href="https://www.gutenberg.org/ebooks/66923.html.images" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read the first story</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
 
-        <em>
-<h1 style="text-align: center;">
-    AMAZING BOOKS
-</h1>
-        </em>
+<section class="books" id="books" aria-labelledby="books-h">
+  <div class="wrap">
+    <h2 id="books-h">The books</h2>
+    <form class="filters" role="search" onsubmit="return false">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr">Search the books</span><input id="q" type="search" placeholder="Search by title, writer or animal" autocomplete="off"></label>
+      <fieldset><legend>Age</legend>
+        <label><input type="radio" name="age" value="" checked><span>All ages</span></label>
+        <label><input type="radio" name="age" value="young"><span>6 to 9</span></label><label><input type="radio" name="age" value="middle"><span>9 to 12</span></label><label><input type="radio" name="age" value="older"><span>12 and up</span></label>
+      </fieldset>
+      <fieldset><legend>Kind</legend>
+        <label><input type="radio" name="kind" value="" checked><span>Every kind</span></label>
+        <label><input type="radio" name="kind" value="folk"><span>Folk tales and fables</span></label><label><input type="radio" name="kind" value="poems"><span>Poems</span></label><label><input type="radio" name="kind" value="story"><span>Stories</span></label><label><input type="radio" name="kind" value="adventure"><span>Adventures</span></label>
+      </fieldset>
+      <label class="unread"><input type="checkbox" id="unread"><span>Only books I have not read</span></label>
+    </form>
+    <p class="count" id="count" aria-live="polite">Showing all 15 books.</p>
+    <ul class="grid" id="grid">
+      <li class="book" data-age="middle" data-kind="folk" data-id="66923" data-text="west african folk-tales w. h. barker and cecilia sinclair thirty-six stories gathered on the gold coast a hundred years ago, with anansi the spider at his cleverest and naughtiest. read one aloud and see who knows a different version.">
+        <div class="cover m-kente" style="--c:#b5451b" aria-hidden="true"><span class="ct">West African Folk-Tales</span><span class="ca">W. H. Barker and Cecilia Sinclair</span></div>
+        <div class="info">
+          <h3>West African Folk-Tales</h3>
+          <p class="by">W. H. Barker and Cecilia Sinclair</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Folk tales and fables</span></p>
+          <p class="blurb">Thirty-six stories gathered on the Gold Coast a hundred years ago, with Anansi the spider at his cleverest and naughtiest. Read one aloud and see who knows a different version.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/66923.html.images" rel="noopener" aria-label="Read West African Folk-Tales now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/66923.epub3.images" rel="noopener" aria-label="Download West African Folk-Tales for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read West African Folk-Tales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="young" data-kind="folk" data-id="19994" data-text="the aesop for children aesop the tortoise and the hare, the boy who cried wolf, the lion and the mouse: short fables, each with a picture and a lesson in one line.">
+        <div class="cover m-dots" style="--c:#2f6d4f" aria-hidden="true"><span class="ct">The Aesop for Children</span><span class="ca">Aesop</span></div>
+        <div class="info">
+          <h3>The Aesop for Children</h3>
+          <p class="by">Aesop</p>
+          <p class="tags"><span>Ages 6 to 9</span><span>Folk tales and fables</span></p>
+          <p class="blurb">The tortoise and the hare, the boy who cried wolf, the lion and the mouse: short fables, each with a picture and a lesson in one line.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/19994.html.images" rel="noopener" aria-label="Read The Aesop for Children now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/19994.epub3.images" rel="noopener" aria-label="Download The Aesop for Children for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Aesop for Children"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="young" data-kind="poems" data-id="25617" data-text="a child&#39;s garden of verses robert louis stevenson poems about shadows, swings, bedtime and rain. short enough to learn by heart and fun to say out loud.">
+        <div class="cover m-rings" style="--c:#6a4c93" aria-hidden="true"><span class="ct">A Child&#39;s Garden of Verses</span><span class="ca">Robert Louis Stevenson</span></div>
+        <div class="info">
+          <h3>A Child&#39;s Garden of Verses</h3>
+          <p class="by">Robert Louis Stevenson</p>
+          <p class="tags"><span>Ages 6 to 9</span><span>Poems</span></p>
+          <p class="blurb">Poems about shadows, swings, bedtime and rain. Short enough to learn by heart and fun to say out loud.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/25617.html.images" rel="noopener" aria-label="Read A Child&#39;s Garden of Verses now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/25617.epub3.images" rel="noopener" aria-label="Download A Child&#39;s Garden of Verses for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read A Child&#39;s Garden of Verses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="young" data-kind="story" data-id="11757" data-text="the velveteen rabbit margery williams a toy rabbit wants to know what it means to be real. a short story you can finish in one sitting.">
+        <div class="cover m-dots" style="--c:#c0577a" aria-hidden="true"><span class="ct">The Velveteen Rabbit</span><span class="ca">Margery Williams</span></div>
+        <div class="info">
+          <h3>The Velveteen Rabbit</h3>
+          <p class="by">Margery Williams</p>
+          <p class="tags"><span>Ages 6 to 9</span><span>Stories</span></p>
+          <p class="blurb">A toy rabbit wants to know what it means to be real. A short story you can finish in one sitting.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/11757.html.images" rel="noopener" aria-label="Read The Velveteen Rabbit now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/11757.epub3.images" rel="noopener" aria-label="Download The Velveteen Rabbit for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Velveteen Rabbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="young" data-kind="story" data-id="2781" data-text="just so stories rudyard kipling how did the leopard get his spots, and the elephant his long nose? silly, wonderful answers, meant to be read aloud.">
+        <div class="cover m-zigzag" style="--c:#c98a12" aria-hidden="true"><span class="ct">Just So Stories</span><span class="ca">Rudyard Kipling</span></div>
+        <div class="info">
+          <h3>Just So Stories</h3>
+          <p class="by">Rudyard Kipling</p>
+          <p class="tags"><span>Ages 6 to 9</span><span>Stories</span></p>
+          <p class="blurb">How did the leopard get his spots, and the elephant his long nose? Silly, wonderful answers, meant to be read aloud.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/2781.html.images" rel="noopener" aria-label="Read Just So Stories now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/2781.epub3.images" rel="noopener" aria-label="Download Just So Stories for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read Just So Stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="story" data-id="11" data-text="alice&#39;s adventures in wonderland lewis carroll alice falls down a rabbit hole into a world where nothing makes sense: a grinning cat, a mad tea party and a queen who shouts at everyone.">
+        <div class="cover m-checks" style="--c:#2b5fa8" aria-hidden="true"><span class="ct">Alice&#39;s Adventures in Wonderland</span><span class="ca">Lewis Carroll</span></div>
+        <div class="info">
+          <h3>Alice&#39;s Adventures in Wonderland</h3>
+          <p class="by">Lewis Carroll</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Stories</span></p>
+          <p class="blurb">Alice falls down a rabbit hole into a world where nothing makes sense: a grinning cat, a mad tea party and a queen who shouts at everyone.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/11.html.images" rel="noopener" aria-label="Read Alice&#39;s Adventures in Wonderland now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/11.epub3.images" rel="noopener" aria-label="Download Alice&#39;s Adventures in Wonderland for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read Alice&#39;s Adventures in Wonderland"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="adventure" data-id="55" data-text="the wonderful wizard of oz l. frank baum a storm carries dorothy to oz. with a scarecrow, a tin man and a cowardly lion she follows the yellow brick road to find the wizard.">
+        <div class="cover m-rings" style="--c:#1f7a5c" aria-hidden="true"><span class="ct">The Wonderful Wizard of Oz</span><span class="ca">L. Frank Baum</span></div>
+        <div class="info">
+          <h3>The Wonderful Wizard of Oz</h3>
+          <p class="by">L. Frank Baum</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Adventures</span></p>
+          <p class="blurb">A storm carries Dorothy to Oz. With a scarecrow, a tin man and a cowardly lion she follows the yellow brick road to find the Wizard.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/55.html.images" rel="noopener" aria-label="Read The Wonderful Wizard of Oz now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/55.epub3.images" rel="noopener" aria-label="Download The Wonderful Wizard of Oz for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Wonderful Wizard of Oz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="story" data-id="500" data-text="the adventures of pinocchio carlo collodi a wooden puppet who wants to be a real boy keeps making the wrong choices, and his nose gives him away every time.">
+        <div class="cover m-stripes" style="--c:#a3402e" aria-hidden="true"><span class="ct">The Adventures of Pinocchio</span><span class="ca">Carlo Collodi</span></div>
+        <div class="info">
+          <h3>The Adventures of Pinocchio</h3>
+          <p class="by">Carlo Collodi</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Stories</span></p>
+          <p class="blurb">A wooden puppet who wants to be a real boy keeps making the wrong choices, and his nose gives him away every time.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/500.html.images" rel="noopener" aria-label="Read The Adventures of Pinocchio now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/500.epub3.images" rel="noopener" aria-label="Download The Adventures of Pinocchio for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Adventures of Pinocchio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="adventure" data-id="16" data-text="peter pan j. m. barrie wendy and her brothers fly to neverland with the boy who never grows up, and meet pirates, mermaids and captain hook.">
+        <div class="cover m-stars" style="--c:#2c7a7b" aria-hidden="true"><span class="ct">Peter Pan</span><span class="ca">J. M. Barrie</span></div>
+        <div class="info">
+          <h3>Peter Pan</h3>
+          <p class="by">J. M. Barrie</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Adventures</span></p>
+          <p class="blurb">Wendy and her brothers fly to Neverland with the boy who never grows up, and meet pirates, mermaids and Captain Hook.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/16.html.images" rel="noopener" aria-label="Read Peter Pan now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/16.epub3.images" rel="noopener" aria-label="Download Peter Pan for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read Peter Pan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="adventure" data-id="236" data-text="the jungle book rudyard kipling mowgli is raised by wolves and taught by baloo the bear and bagheera the panther, while the tiger shere khan waits.">
+        <div class="cover m-zigzag" style="--c:#3d6b2a" aria-hidden="true"><span class="ct">The Jungle Book</span><span class="ca">Rudyard Kipling</span></div>
+        <div class="info">
+          <h3>The Jungle Book</h3>
+          <p class="by">Rudyard Kipling</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Adventures</span></p>
+          <p class="blurb">Mowgli is raised by wolves and taught by Baloo the bear and Bagheera the panther, while the tiger Shere Khan waits.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/236.html.images" rel="noopener" aria-label="Read The Jungle Book now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/236.epub3.images" rel="noopener" aria-label="Download The Jungle Book for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Jungle Book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="story" data-id="1448" data-text="heidi johanna spyri an orphan girl goes to live with her grandfather high in the mountains, and brings the whole valley back to life.">
+        <div class="cover m-checks" style="--c:#b0532b" aria-hidden="true"><span class="ct">Heidi</span><span class="ca">Johanna Spyri</span></div>
+        <div class="info">
+          <h3>Heidi</h3>
+          <p class="by">Johanna Spyri</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Stories</span></p>
+          <p class="blurb">An orphan girl goes to live with her grandfather high in the mountains, and brings the whole valley back to life.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/1448.html.images" rel="noopener" aria-label="Read Heidi now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/1448.epub3.images" rel="noopener" aria-label="Download Heidi for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read Heidi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="story" data-id="1874" data-text="the railway children e. nesbit three children move to a house beside a railway line, wave at the trains every day, and help solve the mystery of their missing father.">
+        <div class="cover m-stripes" style="--c:#384d7a" aria-hidden="true"><span class="ct">The Railway Children</span><span class="ca">E. Nesbit</span></div>
+        <div class="info">
+          <h3>The Railway Children</h3>
+          <p class="by">E. Nesbit</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Stories</span></p>
+          <p class="blurb">Three children move to a house beside a railway line, wave at the trains every day, and help solve the mystery of their missing father.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/1874.html.images" rel="noopener" aria-label="Read The Railway Children now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/1874.epub3.images" rel="noopener" aria-label="Download The Railway Children for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Railway Children"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="middle" data-kind="story" data-id="271" data-text="black beauty anna sewell a horse tells his own life story, from happy fields to hard work in the city. it teaches kindness to animals better than any lesson.">
+        <div class="cover m-rings" style="--c:#22313f" aria-hidden="true"><span class="ct">Black Beauty</span><span class="ca">Anna Sewell</span></div>
+        <div class="info">
+          <h3>Black Beauty</h3>
+          <p class="by">Anna Sewell</p>
+          <p class="tags"><span>Ages 9 to 12</span><span>Stories</span></p>
+          <p class="blurb">A horse tells his own life story, from happy fields to hard work in the city. It teaches kindness to animals better than any lesson.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/271.html.images" rel="noopener" aria-label="Read Black Beauty now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/271.epub3.images" rel="noopener" aria-label="Download Black Beauty for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read Black Beauty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="older" data-kind="story" data-id="113" data-text="the secret garden frances hodgson burnett mary finds the key to a garden that has been locked for ten years, and with two new friends brings it, and herself, back to life.">
+        <div class="cover m-dots" style="--c:#4f7d3a" aria-hidden="true"><span class="ct">The Secret Garden</span><span class="ca">Frances Hodgson Burnett</span></div>
+        <div class="info">
+          <h3>The Secret Garden</h3>
+          <p class="by">Frances Hodgson Burnett</p>
+          <p class="tags"><span>Ages 12 and up</span><span>Stories</span></p>
+          <p class="blurb">Mary finds the key to a garden that has been locked for ten years, and with two new friends brings it, and herself, back to life.</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/113.html.images" rel="noopener" aria-label="Read The Secret Garden now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/113.epub3.images" rel="noopener" aria-label="Download The Secret Garden for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read The Secret Garden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+      <li class="book" data-age="older" data-kind="adventure" data-id="120" data-text="treasure island robert louis stevenson jim hawkins finds a pirate&#39;s map and sails to find the treasure, with long john silver on board. who can he trust?">
+        <div class="cover m-stars" style="--c:#7a3b1f" aria-hidden="true"><span class="ct">Treasure Island</span><span class="ca">Robert Louis Stevenson</span></div>
+        <div class="info">
+          <h3>Treasure Island</h3>
+          <p class="by">Robert Louis Stevenson</p>
+          <p class="tags"><span>Ages 12 and up</span><span>Adventures</span></p>
+          <p class="blurb">Jim Hawkins finds a pirate&#39;s map and sails to find the treasure, with Long John Silver on board. Who can he trust?</p>
+        </div>
+        <div class="acts">
+            <a class="btn" href="https://www.gutenberg.org/ebooks/120.html.images" rel="noopener" aria-label="Read Treasure Island now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read now</span></a>
+            <a class="btn ghost" href="https://www.gutenberg.org/ebooks/120.epub3.images" rel="noopener" aria-label="Download Treasure Island for an e-reader app (EPUB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download (EPUB)</span></a>
+            <button class="mark" type="button" aria-pressed="false" aria-label="I have read Treasure Island"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>I have read it</span></button>
+        </div>
+      </li>
+    </ul>
+    <p class="none" id="none" hidden>No book matches. <button type="button" id="reset">Show every book</button></p>
+  </div>
+</section>
 
-<em>
-    <strong id="Intro">
-        These books are samplings of books from
-    </strong>
-</em>
-<a href="https://www.Gutenberg.org/" >Project Gutenberg</a>
-<br>
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap how-in">
+    <h2 id="how-h">How to read</h2>
+    <ol>
+      <li><b>Read now</b> opens the whole book in your browser. It works on any phone; turn it sideways for bigger words.</li>
+      <li><b>Download (EPUB)</b> saves the book for an e-reader app such as Google Play Books or Apple Books, so you can read it with no data.</li>
+      <li>Finished? Press <b>I have read it</b>. Your shelf is kept on this phone or computer only; nobody else can see it.</li>
+    </ol>
+    <p class="note">Every book here is out of copyright and comes from <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a free library of more than 70,000 books. Some were written over a hundred years ago, so a few words and ideas are old-fashioned: talk about them with a teacher or a grown-up.</p>
+  </div>
+</section>
 
-<div>
-<table  cellpadding="15px" style="margin-left: 10%;">
-    <tr>
-        <th>
-            TITLE
-        </th>
-        <th>
-            BOOKS
-        </th>
-        <th id="empty">
-
-        </th>
-        <th>
-            ARTHORS
-        </th>
-    </tr>
-
-
-        <tr>  
-            <td id="title">
-                <a href="https://www.gutenberg.org/ebooks/70433"> The floral symbolism of the great masters</a>
-            </td>
-    
-            <td>
-                <a href="https://www.gutenberg.org/ebooks/70433"> <img src=" ./pics/one.jpg" width="50" height="50">
-              </a>
-          </td>
-        
-            <td>
-                written by
-            </td>
-            <td>
-                Elizabeth Haig
-            </td>
-        </tr>
-
-
-        <tr>  
-            <td id="title">
-                <a href=" https://www.gutenberg.org/ebooks/70432">Clouds of witness</a>
-            </td>
-            <td>
-                <a href=" https://www.gutenberg.org/ebooks/70432"> <img src="./pics/two.jpg " width="50" height="50">
-                </a>
-            </td>
-          
-            <td>
-                written by
-            </td>
-            <td>
-                Dorothy L. Sayers
-            </td>
-        </tr>
-
-        
-        <tr>
-            <td id="title">
-                <a href=" https://www.gutenberg.org/ebooks/70431"> Between Two Thieves</a>
-            </td>
-            <td>
-                <a href=" https://www.gutenberg.org/ebooks/70431"> <img src=" ./pics/three.jpg" width="50" height="50">
-                </a>
-            </td>
-          
-            <td>
-                written by
-            </td>
-            <td>
-                Richard Dehan
-            </td>
-        </tr>
-
-
-         <tr>  
-            <td id="title">
-                <a href=" https://www.gutenberg.org/ebooks/70430">Studi sulla letteratura contemporanea :  Prima serie</a>
-            </td>
-            <td>
-                <a href=" https://www.gutenberg.org/ebooks/70430"> <img src=" ./pics/four.jpg" width="50" height="50">
-                </a>
-            </td>
-          
-            <td>
-                written by
-            </td>
-
-            <td>
-                Luigi Capuana
-            </td>
-        </tr>
-        
-        
-        <tr>
-            <td id="title">
-                <a href=" https://www.gutenberg.org/ebooks/70429">The Radio Girls on the program :  Singing and reciting at the sending station</a>
-            </td>
-            <td>
-                <a href=" https://www.gutenberg.org/ebooks/70429"> <img src="./pics/five.jpg " width="50" height="50">
-                </a>
-            </td>
-          
-            <td>
-                written by
-            </td>
-            <td>
-                Margaret Penrose
-            </td>
-        </tr>
-
-        <tr>  
-            <td id="title">
-                <a href=" https://www.gutenberg.org/ebooks/70428"> Maantiede ja löytöretket IV :  Uusin aika 17.-vuosisadan alusta nykyaikaan</a>
-            </td>
-            <td>
-                <a href=" https://www.gutenberg.org/ebooks/70428"> <img src=" ./pics/six.jpg" width="50" height="50">
-                </a>
-            </td>
-          
-            <td>
-                written by
-            </td>
-            <td>
-                Into Konrad Inha
-            </td>
-        </tr>
-
-
-        <tr>
-         <td id="title">
-            <a href=" https://www.gutenberg.org/ebooks/70424">Old nurse's book of rhymes, jingles and ditties</a>  
-         </td>
-         <td>
-              <a href=" https://www.gutenberg.org/ebooks/70424"> <img src=" ./pics/seven.jpg" width="50" height="50">
-                </a>
-            </td>
-          
-            <td>
-                written by
-            </td>
-            <td>
-                Charles H. Bennett
-            </td>
-        </tr>
-</table>
-</div>
-
-<h4>This Books And images Are Sourced From<a href="https://www.Gutenberg.org/" > Project Gutenberg</a></h4>
-
-<a href="https://www.gutenberg.org/ebooks/"><em>
-    <strong style="color: black; font-size: large;">
-Get More Popular Books And Make Searches Here
-    </strong>
-    </em>
-</a>
-
-<div style="text-align: center;">
-    <a href="Comment.html" id="Comment" title="Takes you to the comment page">Click Me To Please Rate And Comment On Our Books</a>
-</div>
-
-    </body>
+<section class="suggest" id="suggest" aria-labelledby="sug-h">
+  <div class="wrap sug-in">
+    <div>
+      <h2 id="sug-h">Suggest a book</h2>
+      <p>Loved a book that should be here, or want more like one you finished? Tell us. Please do not write your full name, phone number or email.</p>
+    </div>
+    <form name="suggest" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website" class="sug-form">
+      <input type="hidden" name="form-name" value="suggest">
+      <p class="hp"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <label>Book title, or the kind of book you want<input name="book" required maxlength="120"></label>
+      <label>Your class (optional)<input name="class" maxlength="30" placeholder="For example Basic 5"></label>
+      <label>Why? (optional)<textarea name="why" rows="3" maxlength="500"></textarea></label>
+      <button class="btn" type="submit">Send my suggestion</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Made for young readers by <a href="https://ffasante.netlify.app" rel="noopener">Felix Freeman Asante</a>, Computing teacher in Accra.</p>
+    <p class="small">Books from Project Gutenberg. Version 2.0.0.</p>
+  </div>
+</footer>
+<script src="/app.js?v=2.0.0" defer></script>
+</body>
 </html>

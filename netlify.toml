@@ -1,0 +1,5 @@
+# No build step: the pages in this folder are published as they are.
+# After editing books.json, run `node scripts/build.mjs` and commit index.html too.
+[build]
+  publish = "."
+  command = ""
