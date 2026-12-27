@@ -1,35 +1,228 @@
 {
-  "_help": "The books on LoveToRead. Each needs the Project Gutenberg number (from gutenberg.org/ebooks/NUMBER). age: young (6-9), middle (9-12) or older (12+). kind: folk, poems, story or adventure. After a change, run: node scripts/build.mjs",
-  "books": [
-    { "id": 66923, "title": "West African Folk-Tales", "author": "W. H. Barker and Cecilia Sinclair", "age": "middle", "kind": "folk", "colour": "#b5451b", "motif": "kente", "pick": true,
-      "blurb": "Thirty-six stories gathered on the Gold Coast a hundred years ago, with Anansi the spider at his cleverest and naughtiest. Read one aloud and see who knows a different version." },
-    { "id": 19994, "title": "The Aesop for Children", "author": "Aesop", "age": "young", "kind": "folk", "colour": "#2f6d4f", "motif": "dots",
-      "blurb": "The tortoise and the hare, the boy who cried wolf, the lion and the mouse: short fables, each with a picture and a lesson in one line." },
-    { "id": 25617, "title": "A Child's Garden of Verses", "author": "Robert Louis Stevenson", "age": "young", "kind": "poems", "colour": "#6a4c93", "motif": "rings",
-      "blurb": "Poems about shadows, swings, bedtime and rain. Short enough to learn by heart and fun to say out loud." },
-    { "id": 11757, "title": "The Velveteen Rabbit", "author": "Margery Williams", "age": "young", "kind": "story", "colour": "#c0577a", "motif": "dots",
-      "blurb": "A toy rabbit wants to know what it means to be real. A short story you can finish in one sitting." },
-    { "id": 2781, "title": "Just So Stories", "author": "Rudyard Kipling", "age": "young", "kind": "story", "colour": "#c98a12", "motif": "zigzag",
-      "blurb": "How did the leopard get his spots, and the elephant his long nose? Silly, wonderful answers, meant to be read aloud." },
-    { "id": 11, "title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "age": "middle", "kind": "story", "colour": "#2b5fa8", "motif": "checks",
-      "blurb": "Alice falls down a rabbit hole into a world where nothing makes sense: a grinning cat, a mad tea party and a queen who shouts at everyone." },
-    { "id": 55, "title": "The Wonderful Wizard of Oz", "author": "L. Frank Baum", "age": "middle", "kind": "adventure", "colour": "#1f7a5c", "motif": "rings",
-      "blurb": "A storm carries Dorothy to Oz. With a scarecrow, a tin man and a cowardly lion she follows the yellow brick road to find the Wizard." },
-    { "id": 500, "title": "The Adventures of Pinocchio", "author": "Carlo Collodi", "age": "middle", "kind": "story", "colour": "#a3402e", "motif": "stripes",
-      "blurb": "A wooden puppet who wants to be a real boy keeps making the wrong choices, and his nose gives him away every time." },
-    { "id": 16, "title": "Peter Pan", "author": "J. M. Barrie", "age": "middle", "kind": "adventure", "colour": "#2c7a7b", "motif": "stars",
-      "blurb": "Wendy and her brothers fly to Neverland with the boy who never grows up, and meet pirates, mermaids and Captain Hook." },
-    { "id": 236, "title": "The Jungle Book", "author": "Rudyard Kipling", "age": "middle", "kind": "adventure", "colour": "#3d6b2a", "motif": "zigzag",
-      "blurb": "Mowgli is raised by wolves and taught by Baloo the bear and Bagheera the panther, while the tiger Shere Khan waits." },
-    { "id": 1448, "title": "Heidi", "author": "Johanna Spyri", "age": "middle", "kind": "story", "colour": "#b0532b", "motif": "checks",
-      "blurb": "An orphan girl goes to live with her grandfather high in the mountains, and brings the whole valley back to life." },
-    { "id": 1874, "title": "The Railway Children", "author": "E. Nesbit", "age": "middle", "kind": "story", "colour": "#384d7a", "motif": "stripes",
-      "blurb": "Three children move to a house beside a railway line, wave at the trains every day, and help solve the mystery of their missing father." },
-    { "id": 271, "title": "Black Beauty", "author": "Anna Sewell", "age": "middle", "kind": "story", "colour": "#22313f", "motif": "rings",
-      "blurb": "A horse tells his own life story, from happy fields to hard work in the city. It teaches kindness to animals better than any lesson." },
-    { "id": 113, "title": "The Secret Garden", "author": "Frances Hodgson Burnett", "age": "older", "kind": "story", "colour": "#4f7d3a", "motif": "dots",
-      "blurb": "Mary finds the key to a garden that has been locked for ten years, and with two new friends brings it, and herself, back to life." },
-    { "id": 120, "title": "Treasure Island", "author": "Robert Louis Stevenson", "age": "older", "kind": "adventure", "colour": "#7a3b1f", "motif": "stars",
-      "blurb": "Jim Hawkins finds a pirate's map and sails to find the treasure, with Long John Silver on board. Who can he trust?" }
-  ]
+ "_help": "The books on LoveToRead. id: the Project Gutenberg number (from gutenberg.org/ebooks/NUMBER). short: the name on the spine, up to 16 letters. age: young (6-9), middle (9-12) or older (12+). kind: folk, poems, story or adventure. mood: laugh, wonder, animals, brave, heart. bits: true if it can be read a little at a time. Its quiz goes in quiz.json (the right answer first) and its drawing in scripts/sketches.py. After a change run: node scripts/build.mjs",
+ "books": [
+  {
+   "id": 66923,
+   "title": "West African Folk-Tales",
+   "author": "W. H. Barker and Cecilia Sinclair",
+   "age": "middle",
+   "kind": "folk",
+   "colour": "#b5451b",
+   "pick": true,
+   "blurb": "Thirty-six stories gathered on the Gold Coast a hundred years ago, with Anansi the spider at his cleverest and naughtiest. Read one aloud and see who knows a different version.",
+   "short": "Folk-Tales",
+   "mood": [
+    "laugh",
+    "animals"
+   ],
+   "bits": true
+  },
+  {
+   "id": 19994,
+   "title": "The Aesop for Children",
+   "author": "Aesop",
+   "age": "young",
+   "kind": "folk",
+   "colour": "#2f6d4f",
+   "blurb": "The tortoise and the hare, the boy who cried wolf, the lion and the mouse: short fables, each with a picture and a lesson in one line.",
+   "short": "Aesop",
+   "mood": [
+    "animals",
+    "laugh"
+   ],
+   "bits": true
+  },
+  {
+   "id": 25617,
+   "title": "A Child's Garden of Verses",
+   "author": "Robert Louis Stevenson",
+   "age": "young",
+   "kind": "poems",
+   "colour": "#6a4c93",
+   "blurb": "Poems about shadows, swings, bedtime and rain. Short enough to learn by heart and fun to say out loud.",
+   "short": "Child's Garden",
+   "mood": [
+    "wonder"
+   ],
+   "bits": true
+  },
+  {
+   "id": 11757,
+   "title": "The Velveteen Rabbit",
+   "author": "Margery Williams",
+   "age": "young",
+   "kind": "story",
+   "colour": "#b0466a",
+   "blurb": "A toy rabbit wants to know what it means to be real. A short story you can finish in one sitting.",
+   "short": "Velveteen Rabbit",
+   "mood": [
+    "wonder",
+    "heart"
+   ],
+   "bits": true
+  },
+  {
+   "id": 2781,
+   "title": "Just So Stories",
+   "author": "Rudyard Kipling",
+   "age": "young",
+   "kind": "story",
+   "colour": "#9a6500",
+   "blurb": "How did the leopard get his spots, and the elephant his long nose? Silly, wonderful answers, meant to be read aloud.",
+   "short": "Just So Stories",
+   "mood": [
+    "laugh",
+    "animals"
+   ],
+   "bits": true
+  },
+  {
+   "id": 11,
+   "title": "Alice's Adventures in Wonderland",
+   "author": "Lewis Carroll",
+   "age": "middle",
+   "kind": "story",
+   "colour": "#2b5fa8",
+   "blurb": "Alice falls down a rabbit hole into a world where nothing makes sense: a grinning cat, a mad tea party and a queen who shouts at everyone.",
+   "short": "Alice",
+   "mood": [
+    "laugh",
+    "wonder"
+   ],
+   "bits": false
+  },
+  {
+   "id": 55,
+   "title": "The Wonderful Wizard of Oz",
+   "author": "L. Frank Baum",
+   "age": "middle",
+   "kind": "adventure",
+   "colour": "#1f7a5c",
+   "blurb": "A storm carries Dorothy to Oz. With a scarecrow, a tin man and a cowardly lion she follows the yellow brick road to find the Wizard.",
+   "short": "Wizard of Oz",
+   "mood": [
+    "wonder",
+    "brave"
+   ],
+   "bits": false
+  },
+  {
+   "id": 500,
+   "title": "The Adventures of Pinocchio",
+   "author": "Carlo Collodi",
+   "age": "middle",
+   "kind": "story",
+   "colour": "#a3402e",
+   "blurb": "A wooden puppet who wants to be a real boy keeps making the wrong choices, and his nose gives him away every time.",
+   "short": "Pinocchio",
+   "mood": [
+    "laugh",
+    "wonder"
+   ],
+   "bits": false
+  },
+  {
+   "id": 16,
+   "title": "Peter Pan",
+   "author": "J. M. Barrie",
+   "age": "middle",
+   "kind": "adventure",
+   "colour": "#2c7a7b",
+   "blurb": "Wendy and her brothers fly to Neverland with the boy who never grows up, and meet pirates, mermaids and Captain Hook.",
+   "short": "Peter Pan",
+   "mood": [
+    "brave",
+    "wonder"
+   ],
+   "bits": false
+  },
+  {
+   "id": 236,
+   "title": "The Jungle Book",
+   "author": "Rudyard Kipling",
+   "age": "middle",
+   "kind": "adventure",
+   "colour": "#3d6b2a",
+   "blurb": "Mowgli is raised by wolves and taught by Baloo the bear and Bagheera the panther, while the tiger Shere Khan waits.",
+   "short": "Jungle Book",
+   "mood": [
+    "animals",
+    "brave"
+   ],
+   "bits": false
+  },
+  {
+   "id": 1448,
+   "title": "Heidi",
+   "author": "Johanna Spyri",
+   "age": "middle",
+   "kind": "story",
+   "colour": "#a84e27",
+   "blurb": "An orphan girl goes to live with her grandfather high in the mountains, and brings the whole valley back to life.",
+   "short": "Heidi",
+   "mood": [
+    "heart"
+   ],
+   "bits": false
+  },
+  {
+   "id": 1874,
+   "title": "The Railway Children",
+   "author": "E. Nesbit",
+   "age": "middle",
+   "kind": "story",
+   "colour": "#384d7a",
+   "blurb": "Three children move to a house beside a railway line, wave at the trains every day, and help solve the mystery of their missing father.",
+   "short": "Railway Children",
+   "mood": [
+    "heart",
+    "brave"
+   ],
+   "bits": false
+  },
+  {
+   "id": 271,
+   "title": "Black Beauty",
+   "author": "Anna Sewell",
+   "age": "middle",
+   "kind": "story",
+   "colour": "#22313f",
+   "blurb": "A horse tells his own life story, from happy fields to hard work in the city. It teaches kindness to animals better than any lesson.",
+   "short": "Black Beauty",
+   "mood": [
+    "animals",
+    "heart"
+   ],
+   "bits": false
+  },
+  {
+   "id": 113,
+   "title": "The Secret Garden",
+   "author": "Frances Hodgson Burnett",
+   "age": "older",
+   "kind": "story",
+   "colour": "#4a7535",
+   "blurb": "Mary finds the key to a garden that has been locked for ten years, and with two new friends brings it, and herself, back to life.",
+   "short": "Secret Garden",
+   "mood": [
+    "heart",
+    "wonder"
+   ],
+   "bits": false
+  },
+  {
+   "id": 120,
+   "title": "Treasure Island",
+   "author": "Robert Louis Stevenson",
+   "age": "older",
+   "kind": "adventure",
+   "colour": "#7a3b1f",
+   "blurb": "Jim Hawkins finds a pirate's map and sails to find the treasure, with Long John Silver on board. Who can he trust?",
+   "short": "Treasure Island",
+   "mood": [
+    "brave"
+   ],
+   "bits": false
+  }
+ ]
 }
