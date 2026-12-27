@@ -143,4 +143,5 @@ const html = `<!doctype html>
 writeFileSync(new URL('index.html', root), html);
 writeFileSync(new URL('data.js', root), '// Made by scripts/build.mjs from books.json\nwindow.LTR=' + JSON.stringify({ v: VERSION, books: books.map(b => ({ id: b.id, title: b.title, author: b.author, age: b.age, ages: AGE[b.age], kind: KIND[b.kind], blurb: b.blurb, mood: b.mood, bits: b.bits })) }) + ';\n');
 writeFileSync(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${URL_}/</loc></url></urlset>\n`);
+writeFileSync(new URL('version.json', root), JSON.stringify({ app: 'LoveToRead', version: VERSION, title: 'A shelf of books, a drawing and a quiz for each' }) + '\n');
 console.log(`built ${books.length} books, version ${VERSION}`);
