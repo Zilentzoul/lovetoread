@@ -1,6 +1,6 @@
 {
   "name": "lovetoread",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "LoveToRead: free classic books for young readers. Built from books.json.",
   "type": "module",
