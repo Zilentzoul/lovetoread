@@ -136,6 +136,7 @@ const html = `<!doctype html>
 </footer>
 <dialog id="sheet" aria-labelledby="sheet-h"><button type="button" class="x" id="x" aria-label="Close">${svg.x}</button><div id="body"></div></dialog>
 <script src="/data.js?v=${VERSION}" defer></script>
+<script src="/keyboard.js?v=${VERSION}" defer></script>
 <script src="/app.js?v=${VERSION}" defer></script>
 </body>
 </html>
